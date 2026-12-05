@@ -139,6 +139,13 @@ addresses               | []string              |
 value                   | bigint                |
 
 
+When the node supplies no address for an output, the exporter sets `type` to
+`nonstandard` and uses `nonstandard` followed by the first 40 hex characters of
+SHA-256 of the script bytes as its identifier. This can occur for a valid
+pay-to-public-key (P2PK) output. Use `script_hex` to distinguish it from an
+`OP_RETURN` output. Use the transaction hash and output index to identify an
+individual output, since outputs with identical scripts share the identifier.
+
 You can find column descriptions in [schemas](https://github.com/blockchain-etl/bitcoin-etl-airflow/tree/master/dags/resources/stages/enrich/schemas)
 
 **Notes**:
